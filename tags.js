@@ -1,0 +1,56 @@
+/* Trial tags for two new dimensions suggested by research/54. Draft, 2026-12-22.
+   Only some entries are tagged so far. Keyed by entry title.
+   ph: what was claimed or sought, up to two of
+       haunt (haunting or apparition), polt (poltergeist), msg (messages from the dead), poss (possession and exorcism),
+       dead (the honoured dead), rev (the returning body), witch (witchcraft and harmful magic), div (divination and prophecy),
+       spirits (other spirits), mind (powers of mind), surv (survival evidence)
+   o:  what became of the claim, one of
+       fraud (confessed or exposed as fraud), natural (explained by natural causes), null (tested, nothing found),
+       disputed (tested, still disputed), untested (reported, never tested), reversed (withdrawn or reversed later)
+   These are the tagger's judgement from the entry's own text and general knowledge, and have not been checked at source. */
+window.TAGS = {
+"Saul and the medium of Endor": { ph: ["msg"], o: "untested" },
+"Pliny's letter about the house in Athens": { ph: ["haunt"], o: "untested" },
+"The Orleans ghost fraud": { ph: ["msg"], o: "fraud" },
+"The Drummer of Tedworth": { ph: ["polt"], o: "disputed" },
+"The Salem witch trials": { ph: ["witch"], o: "reversed" },
+"Old Jeffrey at Epworth Rectory": { ph: ["polt"], o: "disputed" },
+"Army surgeons report on vampires": { ph: ["rev"], o: "natural" },
+"The Cock Lane ghost": { ph: ["polt", "msg"], o: "fraud" },
+"A royal commission tests mesmerism": { ph: ["mind"], o: "null" },
+"The Hammersmith ghost": { ph: ["haunt"], o: "natural" },
+"The Bell Witch": { ph: ["polt", "spirits"], o: "untested" },
+"Fisher's Ghost": { ph: ["haunt"], o: "untested" },
+"The Hydesville raps": { ph: ["msg", "polt"], o: "disputed" },
+"Faraday tests table-turning": { ph: ["msg"], o: "natural" },
+"The first spirit photograph": { ph: ["msg"], o: "disputed" },
+"A medium on trial in London": { ph: ["msg"], o: "fraud" },
+"The Society for Psychical Research reports on Madame Blavatsky": { ph: ["mind"], o: "disputed" },
+"Maggie Fox confesses": { ph: ["msg"], o: "fraud" },
+"The Indian rope trick is invented in Chicago": { ph: [], o: "fraud" },
+"The Greenbrier ghost in court": { ph: ["haunt", "msg"], o: "untested" },
+"Eusapia Palladino in Naples": { ph: ["msg", "mind"], o: "disputed" },
+"Margaret Murray's witch-cult": { ph: ["witch"], o: "reversed" },
+"The Guyra Ghost": { ph: ["polt"], o: "disputed" },
+"Houdini against Margery": { ph: ["msg"], o: "fraud" },
+"Carlos Mirabelli": { ph: ["msg"], o: "disputed" },
+"J. B. Rhine's Extra-Sensory Perception": { ph: ["mind"], o: "disputed" },
+"The Shanti Devi inquiry": { ph: ["surv"], o: "disputed" },
+"The Brown Lady of Raynham Hall": { ph: ["haunt"], o: "disputed" },
+"Borley Rectory and the Blue Book": { ph: ["haunt", "polt"], o: "disputed" },
+"Helen Duncan tried under the Witchcraft Act": { ph: ["msg"], o: "fraud" },
+"The Seaford poltergeist": { ph: ["polt"], o: "disputed" },
+"Voices on tape": { ph: ["msg"], o: "disputed" },
+"Ian Stevenson's first trip to India": { ph: ["surv"], o: "disputed" },
+"The Philip experiment": { ph: ["msg", "mind"], o: "disputed" },
+"Amityville": { ph: ["haunt"], o: "fraud" },
+"The Enfield poltergeist": { ph: ["polt"], o: "disputed" },
+"Randi tests the water diviners": { ph: ["div"], o: "null" },
+"Astrology under a double-blind test": { ph: ["div"], o: "null" },
+"The Munich dowsing trials": { ph: ["div"], o: "null" },
+"The ghost in the machine": { ph: ["haunt"], o: "natural" },
+"Delhi's Monkey Man": { ph: ["spirits"], o: "natural" },
+"A neuroscientist explains the Min Min light": { ph: ["haunt"], o: "natural" },
+"A tantrik fails on live television": { ph: ["witch"], o: "null" },
+"The bomb detector that was a dowsing rod": { ph: ["div"], o: "fraud" }
+};
