@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost hunting timeline</title>
+<meta name="claude:search" content="An explorable timeline of ghost hunting, psychical research, spiritualism, witchcraft, Wicca and occult history from about 2100 BCE to today. A chart shows eight strands side by side on a compressed time scale; on a phone it turns vertical, with strands as columns and a card for the mark you tap. A filter panel narrows by strand, kind, region and record, and a searchable list opens each entry. Dark page with amber accents. Also a chronology or history explorer of the paranormal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a strand-by-time chart is the map, a long reading list is the territory.
+   Wide screens: time runs left to right, strands are rows, map sits above the list.
+   Phones (under 760px): time runs down, strands are columns, and Map and List are two views of the same filtered set.
+   One visual world (night, lamplight), shared with the panel's slide decks, so the page stays dark by choice. */
+:root {
+  color-scheme: dark;
+  --night: #16151B;
+  --panel: #1F1D26;
+  --panel-2: #27232E;
+  --line: #3B3545;
+  --paper: #F2ECE1;
+  --muted: #B3AA9C;
+  --lamp: #E0A84A;
+  --lamp-dim: #A9803F;
+  --display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --body: 'Public Sans', -apple-system, 'Segoe UI', Arial, sans-serif;
+  /* strand colours; each strand also has its own lane and label, so colour is never the only cue */
+  --s-hunt: #E0A84A;
+  --s-spirit: #B79BE8;
+  --s-research: #7FA4F0;
+  --s-witch: #7DBF8A;
+  --s-magic: #E486B4;
+  --s-rites: #5CC2C2;
+  --s-doubt: #CFC9BC;
+  --s-screen: #EC7F5F;
+  --bar-h: 100px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: var(--lamp); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; border-radius: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+[hidden] { display: none !important; }
+
+header.top { padding: 44px 0 20px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--lamp); margin: 0 0 10px; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; margin: 0 0 14px; text-wrap: balance; }
+.lede { font-family: var(--display); font-size: 21px; line-height: 1.4; max-width: 62ch; margin: 0 0 12px; }
+.note { font-size: 14px; color: var(--muted); max-width: 72ch; margin: 0; }
+.draft { display: inline-block; font-family: var(--body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--lamp-dim); color: var(--lamp); padding: 2px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; }
+
+/* ---------- sticky bar ---------- */
+.controls { position: sticky; top: 0; z-index: 5; background: rgba(22,21,27,.97); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-top: 10px; padding-bottom: 10px; }
+.controls .row { display: flex; gap: 8px; align-items: center; }
+.controls .row + .row { margin-top: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.seg button { background: var(--panel); border: 0; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--lamp); color: #1b1408; font-weight: 600; }
+#q { font: inherit; font-size: 15px; color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; flex: 1 1 140px; min-width: 0; max-width: 320px; }
+#q::placeholder { color: var(--muted); }
+.btn { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; flex: none; }
+.btn:hover { border-color: var(--muted); }
+.btn .badge { background: var(--lamp); color: #1b1408; border-radius: 999px; font-size: 12px; font-weight: 600; min-width: 19px; text-align: center; padding: 0 5px; }
+#count { font-size: 13.5px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chip { font-size: 13.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--panel-2); border-color: var(--lamp); color: #fff; }
+.chip .sw { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
+.chip .n { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#activeRow { flex-wrap: wrap; }
+.chip.on { border-color: var(--lamp-dim); }
+.chip.on .x { color: var(--lamp); font-size: 15px; line-height: 1; }
+.link { background: none; border: 0; color: var(--lamp); font-size: 13.5px; cursor: pointer; padding: 4px 6px; text-decoration: underline; }
+
+/* ---------- map ---------- */
+.map { padding-top: 20px; padding-bottom: 8px; }
+.map h2 { font-family: var(--display); font-weight: 500; font-size: 24px; margin: 0 0 4px; }
+.map p.how { margin: 0 0 10px; font-size: 14px; color: var(--muted); max-width: 90ch; }
+.phone { display: none; }
+@media (min-width: 760px) { #vList { display: none; } }
+.chart-box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+#colhead { display: none; }
+#chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
+#chart text { font-family: var(--body); fill: var(--muted); font-size: 12px; }
+#chart .lane-label { fill: var(--paper); font-size: 12.5px; }
+#chart .lane-bg { fill: transparent; cursor: pointer; }
+#chart .lane-bg.alt { fill: rgba(255,255,255,.025); }
+#chart .lane-bg:hover { fill: rgba(255,255,255,.05); }
+#chart .tick { stroke: var(--line); stroke-width: 1; }
+#chart .turn { stroke: var(--lamp); stroke-width: 1; stroke-dasharray: 2 4; opacity: .55; }
+#chart .tense { fill: var(--lamp); font-size: 11px; letter-spacing: .12em; }
+#chart .dot { cursor: pointer; stroke: var(--night); stroke-width: 1.2; transition: opacity .15s; }
+#chart .dot.off, #chart .span.off { opacity: .08; }
+#chart .dot.on { stroke: var(--paper); stroke-width: 2.4; }
+#chart .span { opacity: .38; pointer-events: none; }
+.readout { min-height: 2.9em; padding: 8px 2px 0; font-size: 14.5px; }
+.readout b { font-weight: 600; }
+.yr { color: var(--lamp); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.hint { color: var(--muted); }
+
+/* ---------- globe (an experiment) ---------- */
+#globe { display: none; padding-top: 18px; padding-bottom: 40px; }
+body[data-view="globe"] #globe { display: block; }
+body[data-view="globe"] #map, body[data-view="globe"] main { display: none; }
+.g-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.g-stage { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; height: min(76vh, 700px); overflow: hidden; }
+#gcanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.g-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.g-zoom button { width: 38px; height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-size: 20px; line-height: 1; cursor: pointer; }
+.g-zoom button.txt { font-size: 11px; }
+.g-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; max-height: min(76vh, 700px); overflow-y: auto; }
+.g-card h3 { font-family: var(--display); font-weight: 500; font-size: 25px; line-height: 1.15; margin: 0 0 6px; }
+.g-card h4 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 18px 0 8px; }
+.g-card p { margin: 0 0 8px; font-size: 14.5px; }
+.g-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.g-head .close { background: none; border: 0; color: var(--muted); font-size: 24px; line-height: 1; padding: 0 4px; cursor: pointer; }
+.g-list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.g-list button { display: grid; grid-template-columns: 74px 1fr; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-left: 3px solid var(--c); padding: 9px 8px 9px 10px; cursor: pointer; font-size: 14px; color: #DDD6C9; }
+.g-list button:hover { background: var(--panel-2); }
+.g-list b { font-family: var(--display); font-weight: 500; font-size: 18px; color: var(--paper); }
+.g-list .yr { margin: 0; padding-top: 3px; font-size: 13.5px; }
+
+/* ---------- list ---------- */
+main { padding-top: 8px; padding-bottom: 40px; }
+.tense-head { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lamp); margin: 40px 0 0; display: flex; align-items: center; gap: 14px; }
+.tense-head::after { content: ""; flex: 1; height: 1px; background: var(--lamp-dim); opacity: .6; }
+section.era { margin-top: 26px; }
+section.era > h2 { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+section.era > .span-years { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+section.era > p.era-blurb { font-family: var(--display); font-size: 18.5px; color: var(--muted); max-width: 66ch; margin: 0 0 12px; }
+.entries { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+details.entry { border-bottom: 1px solid var(--line); border-left: 3px solid var(--c); scroll-margin-top: calc(var(--bar-h) + 12px); }
+details.entry > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 128px 1fr; gap: 4px 18px; padding: 12px 14px; }
+details.entry > summary::-webkit-details-marker { display: none; }
+details.entry > summary:hover, details.entry[open] { background: var(--panel); }
+.when { font-variant-numeric: tabular-nums; color: var(--lamp); font-size: 14.5px; font-weight: 500; padding-top: 3px; }
+.what h3 { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; margin: 0 0 2px; }
+.what p { margin: 0; max-width: 66ch; color: #DDD6C9; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.meta .strand { color: var(--c); }
+.meta .az { color: var(--lamp); }
+.sitenav { margin: 0 0 4px; font-size: 13.5px; display: flex; gap: 18px; }
+.sitenav a { color: var(--muted); text-decoration: none; }
+.sitenav a:hover { color: var(--paper); }
+.meta .outc { color: var(--paper); }
+.more { padding: 0 14px 14px 160px; max-width: calc(66ch + 174px); color: #DDD6C9; }
+.more p { margin: 0 0 8px; }
+details.entry[open] > summary .open-cue { display: none; }
+details.entry.turn { border-left-color: var(--lamp); background: linear-gradient(90deg, rgba(224,168,74,.10), transparent 60%); }
+details.entry.turn .what h3::before { content: "Turning point · "; font-family: var(--body); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--lamp); vertical-align: middle; }
+details.entry.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { box-shadow: inset 0 0 0 2px var(--lamp); } to { box-shadow: inset 0 0 0 2px transparent; } }
+.empty { padding: 30px 0; color: var(--muted); }
+.future { margin-top: 26px; border: 1px dashed var(--lamp-dim); border-radius: 6px; padding: 22px 24px; }
+.future h2 { font-family: var(--display); font-weight: 500; font-size: 30px; margin: 0 0 6px; }
+.future ul { margin: 8px 0 0; padding-left: 20px; font-family: var(--display); font-size: 20px; line-height: 1.45; max-width: 60ch; }
+.future li + li { margin-top: 4px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 120px; font-size: 13.5px; color: var(--muted); }
+footer p { max-width: 76ch; margin: 0 0 8px; }
+
+/* ---------- filter panel: a side drawer on wide screens, a bottom sheet on phones ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 19; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.scrim.open { opacity: 1; visibility: visible; }
+.sheet { position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; width: min(400px, 100%); background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; transform: translateX(104%); visibility: hidden; transition: transform .22s ease, visibility .22s; }
+.sheet.open { transform: none; visibility: visible; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 8px; }
+.sheet-head h2 { font-family: var(--display); font-weight: 500; font-size: 24px; margin: 0; }
+.sheet-body { overflow-y: auto; padding: 4px 18px 16px; flex: 1; }
+.sheet-body h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 16px 0 8px; }
+.sheet-body h3 .trial { text-transform: none; letter-spacing: 0; color: var(--lamp); margin-left: 6px; }
+.sheet-foot { display: flex; gap: 10px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.primary { flex: 1; background: var(--lamp); color: #1b1408; border: 0; border-radius: 8px; padding: 11px 14px; font-weight: 600; font-size: 15px; cursor: pointer; }
+
+/* ---------- card for the mark you tapped (phones) ---------- */
+.peek { display: none; }
+
+@media (max-width: 759px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  header.top { padding: 26px 0 14px; }
+  .lede { font-size: 19px; }
+  #count { display: none; }
+  #strandRow { flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  #strandRow::-webkit-scrollbar { display: none; }
+  body[data-view="map"] main { display: none; }
+  body[data-view="list"] .map { display: none; }
+  .map { padding-top: 12px; }
+  #globe { padding-top: 0; }
+  .g-grid { grid-template-columns: 1fr; gap: 12px; }
+  .g-stage { height: min(100vw, 58vh); margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  .g-card { max-height: none; }
+  .map h2 { display: none; }
+  .wide { display: none; } .phone { display: inline; }
+  .readout { display: none; }
+  .chart-box { border-radius: 0; margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; }
+  /* column headers line up with the chart's columns: gutter 46/360, right margin 6/360 */
+  #colhead { display: grid; grid-template-columns: repeat(8, 1fr); padding: 0 1.667% 0 12.778%; position: sticky; top: var(--bar-h); z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line); }
+  #colhead button { background: none; border: 0; padding: 6px 0 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--muted); }
+  #colhead button[aria-pressed="true"] { color: #fff; }
+  #colhead .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  #colhead .lb { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; letter-spacing: .02em; height: 90px; text-align: left; white-space: nowrap; }
+  #colhead button.dim .sw { opacity: .25; }
+  details.entry > summary { grid-template-columns: 1fr; padding: 12px 12px; }
+  .more { padding-left: 12px; }
+  section.era > h2 { font-size: 26px; }
+  .future { padding: 18px; }
+  .sheet { top: auto; left: 0; width: auto; max-height: 86%; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; transform: translateY(104%); }
+  .peek { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--panel-2); border-top: 2px solid var(--c, var(--lamp)); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateY(104%); transition: transform .2s ease; box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+  body[data-view="map"] .peek.open { transform: none; }
+  .peek .pk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; color: var(--muted); }
+  .peek h3 { font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.2; margin: 2px 0 4px; }
+  .peek p { margin: 0 0 10px; font-size: 14.5px; color: #DDD6C9; }
+  .peek .pk-btns { display: flex; gap: 8px; }
+  .peek .pk-btns .btn { background: var(--panel); }
+  .peek .pk-btns .go { margin-left: auto; background: var(--lamp); color: #1b1408; border-color: var(--lamp); font-weight: 600; }
+  .peek .close { background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; padding: 0 4px; cursor: pointer; }
+}
+</style>
+</head>
+<body data-view="map">
+
+<header class="top">
+  <div class="wrap">
+    <p class="sitenav"><a href="../">← Home</a><a href="../read/">Reading by region</a></p>
+    <p class="eyebrow">Ghost Hunting: Past, Present and Future · Phoenix Fan Fusion 2027</p>
+    <h1>Thousands of years of going to look <span class="draft">Draft</span></h1>
+    <p class="lede">People have asked whether the dead stay near for as long as anyone has written things down. This timeline follows the people who tried to find out, and the witches, magicians, mediums, priests, scientists and doubters who worked beside them.</p>
+    <p class="note">It is a map for exploring, and it is unfinished. Being listed here is no endorsement: the entries record what people did and believed. Each one is marked Documented, Disputed or Legend, and Documented means the event is on record, never that a ghost was.</p>
+  </div>
+</header>
+
+<div class="controls" id="bar">
+  <div class="wrap">
+    <div class="row">
+      <span class="seg" role="group" aria-label="View">
+        <button id="vMap" aria-pressed="true"><span class="wide">Timeline</span><span class="phone">Map</span></button><button id="vList" aria-pressed="false">List</button><button id="vGlobe" aria-pressed="false">Globe</button>
+      </span>
+      <input id="q" type="search" placeholder="Find a name, place or word" aria-label="Search the timeline">
+      <button class="btn" id="openFilters" aria-haspopup="dialog">Filters <span class="badge" id="badge" hidden>0</span></button>
+      <span id="count"></span>
+    </div>
+    <div class="row chips" id="strandRow" role="group" aria-label="Strands"></div>
+    <div class="row" id="activeRow" hidden></div>
+  </div>
+</div>
+
+<div class="wrap map" id="map">
+  <h2>The whole span at a glance</h2>
+  <p class="how"><span class="wide">Each mark is one entry, in its strand. Recent centuries get more room than ancient ones. Dashed lines are turning points. Click a mark to open it in the list, or a strand name to show only that strand.</span><span class="phone">Today is at the top and the past is further down. Each column is a strand. Tap near a mark to read it. Dashed lines are turning points.</span></p>
+  <div class="chart-box">
+    <div id="colhead" role="group" aria-label="Strand columns"></div>
+    <svg id="chart" role="img" aria-label="Chart of every entry by strand and date"></svg>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"><span class="hint">Point at a mark to read it.</span></div>
+</div>
+
+<div class="wrap" id="globe">
+  <div class="g-grid">
+    <div class="g-stage">
+      <canvas id="gcanvas" tabindex="0" role="img" aria-label="A globe with a mark at each place on the timeline. The same entries are in the list view."></canvas>
+      <div class="g-zoom"><button id="gIn" aria-label="Zoom in">+</button><button id="gOut" aria-label="Zoom out">−</button><button id="gReset" class="txt" aria-label="Reset the globe">Reset</button></div>
+    </div>
+    <div class="g-card" id="gcard" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="tense-head" id="future-head">Future</p>
+  <div class="future">
+    <h2>Nothing to list yet</h2>
+    <p class="note">The timeline starts at today and runs back. What comes next is a set of questions.</p>
+    <ul>
+      <li>Who will people call when a house frightens them a hundred years from now?</li>
+      <li>What will count as evidence once any picture or voice can be made by a machine?</li>
+      <li>Will new instruments settle the old question, or only give it new words?</li>
+      <li>Which of today's methods will look to them the way a planchette looks to us?</li>
+    </ul>
+  </div>
+
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>Nothing matches those filters. Clear them to see everything again.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>How to read the tags.</b> Documented: the event, person or publication is on record. Disputed: sources disagree about what happened or when. Legend: a story told as true whose origin cannot be traced. None of the three says anything about whether a haunting was real.</p>
+    <p>Dates before about 1500 are often approximate and are marked c. The list is broad on purpose and leaves a great deal out. Corrections and additions are welcome.</p>
+    <p>A companion to the panel "Ghost Hunting: Past, Present and Future".</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h2 id="sheetTitle">Filters</h2><button class="btn" id="closeSheet">Close</button></div>
+  <div class="sheet-body">
+    <h3>Kind of entry</h3><div class="chips" id="kindRow"></div>
+    <h3>Part of the world</h3><div class="chips" id="regionRow"></div>
+    <h3>How solid the record is</h3><div class="chips" id="confRow"></div>
+    <h3>What was claimed <span class="trial">trial · <span class="tg"></span> entries tagged</span></h3><div class="chips" id="phenRow"></div>
+    <h3>What became of the claim <span class="trial">trial · <span class="tg"></span> entries tagged</span></h3><div class="chips" id="outRow"></div>
+    <h3>Close to home</h3><div class="chips"><button class="chip" id="az" aria-pressed="false">Arizona only <span class="n" id="azN"></span></button></div>
+  </div>
+  <div class="sheet-foot"><button class="btn" id="clearAll">Clear all</button><button class="primary" id="applySheet">Show entries</button></div>
+</aside>
+
+<div class="peek" id="peek" aria-live="polite"></div>
+
+<script src="entries.js"></script>
+<script src="tags.js"></script>
+<script src="places.js"></script>
+<script src="globe.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = (window.TIMELINE || []).slice().sort(function (a, b) { return a.y - b.y; });
+  DATA.forEach(function (d, i) { d.id = "e" + i; d.i = i; });
+  var BYID = {}; DATA.forEach(function (d) { BYID[d.id] = d; });
+
+  var STRANDS = [
+    { k: "hunt",     name: "Ghost investigations",        short: "Investigations", c: "var(--s-hunt)" },
+    { k: "spirit",   name: "Spiritualism and mediums",    short: "Spiritualism",   c: "var(--s-spirit)" },
+    { k: "research", name: "Psychical research",          short: "Research",       c: "var(--s-research)" },
+    { k: "witch",    name: "Witchcraft and Wicca",        short: "Witchcraft",     c: "var(--s-witch)" },
+    { k: "magic",    name: "Magic and divination",        short: "Magic, divining", c: "var(--s-magic)" },
+    { k: "rites",    name: "Rites for the dead",          short: "Rites",          c: "var(--s-rites)" },
+    { k: "doubt",    name: "Doubters, tests and the law", short: "Doubt and law",  c: "var(--s-doubt)" },
+    { k: "screen",   name: "Stories, stage and screen",   short: "Stories",        c: "var(--s-screen)" }
+  ];
+  var SBY = {}; STRANDS.forEach(function (s) { SBY[s.k] = s; });
+  var FACETS = {
+    kind: { field: "k", items: [["person", "People"], ["event", "Events"], ["period", "Periods"], ["turn", "Turning points"], ["work", "Books and shows"], ["group", "Groups"], ["device", "Tools"]] },
+    region: { field: "r", items: [["na", "North America"], ["la", "Latin America and Caribbean"], ["eu", "Europe"], ["af", "Africa"], ["me", "Middle East"], ["as", "Asia"], ["oc", "Oceania and Pacific"]] },
+    conf: { field: "c", items: [["D", "Documented"], ["P", "Disputed"], ["L", "Legend"]] },
+    /* trial dimensions from tags.js; only some entries carry them yet */
+    phen: { field: "ph", items: [["haunt", "Haunting or apparition"], ["polt", "Poltergeist"], ["msg", "Messages from the dead"], ["poss", "Possession and exorcism"], ["dead", "The honoured dead"], ["rev", "The returning body"], ["witch", "Witchcraft and harmful magic"], ["div", "Divination and prophecy"], ["spirits", "Other spirits"], ["mind", "Powers of mind"], ["surv", "Survival evidence"]] },
+    out: { field: "o", items: [["fraud", "Confessed or exposed as fraud"], ["natural", "Explained by natural causes"], ["null", "Tested, nothing found"], ["disputed", "Tested, still disputed"], ["untested", "Reported, never tested"], ["reversed", "Withdrawn or reversed later"]] }
+  };
+  var TAGGED = 0;
+  DATA.forEach(function (d) { var t = (window.TAGS || {})[d.t]; if (t) { d.ph = t.ph || []; d.o = t.o; TAGGED++; } });
+  /* a field may hold one value or a list */
+  function has(d, fld, v) { var x = d[fld]; return Array.isArray(x) ? x.indexOf(v) >= 0 : x === v; }
+  function any(d, fld, vs) { for (var i = 0; i < vs.length; i++) if (has(d, fld, vs[i])) return true; return false; }
+  var LABEL = {}; Object.keys(FACETS).forEach(function (f) { LABEL[f] = {}; FACETS[f].items.forEach(function (it) { LABEL[f][it[0]] = it[1]; }); });
+  var KNAME = { person: "Person", event: "Event", period: "Period", turn: "Turning point", work: "Book or show", group: "Group", device: "Tool" };
+  var CONF = { D: ["●", "Documented"], P: ["◐", "Disputed"], L: ["○", "Legend"] };
+  var ERAS = [
+    { from: -Infinity, to: 0,    title: "The oldest records", blurb: "Clay tablets, bone and papyrus. The first written ghosts come with instructions for what to do about them." },
+    { from: 1,    to: 1399,  title: "Saints, scholars and the restless dead", blurb: "A philosopher sits up in a haunted house, a prior questions a voice, and religions decide where the dead are supposed to be." },
+    { from: 1400, to: 1699,  title: "Witch trials and learned magic", blurb: "The same centuries that printed grimoires and angel conversations also hunted witches, and produced the first writers who said the hunt was wrong." },
+    { from: 1700, to: 1847,  title: "Reason and its ghosts", blurb: "Committees, clergy and doctors go to see for themselves. Some find fraud, some find nothing, and some are not sure." },
+    { from: 1848, to: 1881,  title: "The Spiritualist age", blurb: "Raps in a farmhouse start a movement. Tables turn, cameras catch extras, and scientists are asked to rule." },
+    { from: 1882, to: 1944,  title: "Psychical research", blurb: "Societies, censuses and laboratories. The ghost hunter becomes a recognisable figure with a kit and a rule book." },
+    { from: 1945, to: 1999,  tense: "Past", title: "Laboratories, revivals and the first teams", blurb: "Parapsychology goes to university, witchcraft goes public, and weekend groups form with tape recorders." },
+    { from: 2000, to: Infinity,  tense: "Present", title: "The screen era", blurb: "Night-vision television makes ghost hunting a hobby with a look, a vocabulary and a shopping list." }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function yr(n) { return n < 0 ? (-n) + " BCE" : String(n); }
+  function when(d) {
+    var s = d.ca ? "c. " : "";
+    if (d.e != null && d.e !== d.y) {
+      if (d.y < 0 && d.e < 0) return s + (-d.y) + "–" + (-d.e) + " BCE";
+      if (d.y < 0) return s + (-d.y) + " BCE–" + d.e + " CE";
+      return s + d.y + "–" + (d.e >= 2026 ? "today" : d.e);
+    }
+    return s + yr(d.y) + (d.y > 0 && d.y < 1000 ? " CE" : "");
+  }
+
+  /* ---------- list ---------- */
+  var html = "";
+  ERAS.slice().reverse().forEach(function (era) {
+    var ei = ERAS.indexOf(era);
+    var items = DATA.filter(function (d) { return d.y >= era.from && d.y <= era.to; });
+    if (!items.length) return;
+    if (era.tense) html += '<p class="tense-head">' + era.tense + "</p>";
+    var lo = items[0].y, hi = Math.min(2026, era.to, Math.max.apply(null, items.map(function (d) { return d.e || d.y; })));
+    html += '<section class="era" id="era' + ei + '"><h2>' + esc(era.title) + '</h2><p class="span-years">' +
+      (hi >= 2026 ? "Today" : hi <= 0 ? "1 BCE" : yr(hi)) + " back to " + (lo < 0 ? "c. " : "") + yr(lo) + " · " + '<span class="n"></span></p>' +
+      '<p class="era-blurb">' + esc(era.blurb) + '</p><div class="entries">';
+    items.slice().reverse().forEach(function (d) {
+      var s = SBY[d.s], cf = CONF[d.c] || CONF.D;
+      html += '<details class="entry' + (d.k === "turn" ? " turn" : "") + '" id="' + d.id + '" style="--c:' + s.c + '">' +
+        '<summary><span class="when">' + esc(when(d)) + '</span><span class="what"><h3>' + esc(d.t) + "</h3><p>" + esc(d.x) + "</p>" +
+        '<span class="meta"><span class="strand">' + esc(s.name) + "</span><span>" + KNAME[d.k] + "</span>" +
+        (LABEL.region[d.r] ? "<span>" + LABEL.region[d.r] + "</span>" : "") + "<span>" + cf[0] + " " + cf[1] + "</span>" +
+        (d.ph && d.ph.length ? "<span>Claim: " + d.ph.map(function (v) { return LABEL.phen[v].toLowerCase(); }).join(", ") + "</span>" : "") +
+        (d.o ? '<span class="outc">Outcome: ' + LABEL.out[d.o].toLowerCase() + "</span>" : "") +
+        (d.az ? '<span class="az">Arizona</span>' : "") + (d.d ? '<span class="open-cue">More ▾</span>' : "") + "</span></span></summary>" +
+        (d.d ? '<div class="more"><p>' + esc(d.d) + "</p></div>" : "") + "</details>";
+    });
+    html += "</div></section>";
+  });
+  $("list").innerHTML = html;
+
+  /* ---------- state ---------- */
+  var sel = { strand: [], kind: [], region: [], conf: [], phen: [], out: [], az: false };
+  var q = $("q"), current = null;
+  var phone = window.matchMedia("(max-width: 759px)");
+  function match(d) {
+    if (sel.strand.length && sel.strand.indexOf(d.s) < 0) return false;
+    if (sel.kind.length && sel.kind.indexOf(d.k) < 0) return false;
+    if (sel.region.length && sel.region.indexOf(d.r) < 0) return false;
+    if (sel.conf.length && sel.conf.indexOf(d.c) < 0) return false;
+    if (sel.phen.length && !any(d, "ph", sel.phen)) return false;
+    if (sel.out.length && !any(d, "o", sel.out)) return false;
+    if (sel.az && !d.az) return false;
+    var s = q.value.trim().toLowerCase();
+    if (s && (d.t + " " + d.x + " " + (d.d || "") + " " + when(d)).toLowerCase().indexOf(s) < 0) return false;
+    return true;
+  }
+  function clearAll() { sel.strand = []; sel.kind = []; sel.region = []; sel.conf = []; sel.phen = []; sel.out = []; sel.az = false; q.value = ""; }
+  function toggle(arr, v) { var i = arr.indexOf(v); if (i < 0) arr.push(v); else arr.splice(i, 1); }
+
+  /* ---------- chart: horizontal on wide screens, vertical on phones ---------- */
+  var svg = $("chart"), POS = {}, vertical = false;
+  var A0 = Math.log(2060 + 2150), A1 = Math.log(2060 - 2026);
+  function frac(y) { return (A0 - Math.log(2060 - Math.max(y, -2140))) / (A0 - A1); } /* anything older than 2140 BCE sits at the start */
+  function draw() {
+    vertical = phone.matches; POS = {};
+    var g = "", spans = "", dots = "", turns = DATA.filter(function (d) { return d.k === "turn"; });
+    function mark(d, x, y, c) {
+      POS[d.id] = [x, y];
+      return d.k === "turn"
+        ? '<rect class="dot" data-id="' + d.id + '" x="' + (x - 4.4).toFixed(1) + '" y="' + (y - 4.4).toFixed(1) + '" width="8.8" height="8.8" transform="rotate(45 ' + x.toFixed(1) + " " + y.toFixed(1) + ')" style="fill:' + c + '"/>'
+        : '<circle class="dot" data-id="' + d.id + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.8" style="fill:' + c + '"/>';
+    }
+    function lanes(pos, centre, gap, offs, cb) {
+      STRANDS.forEach(function (s, i) {
+        var last = offs.map(function () { return -9999; });
+        DATA.filter(function (d) { return d.s === s.k; }).forEach(function (d) {
+          var p = pos(d.y), row = 0;
+          for (var r = 0; r < offs.length; r++) { if (Math.abs(p - last[r]) >= gap) { row = r; break; } if (Math.abs(p - last[r]) > Math.abs(p - last[row])) row = r; }
+          last[row] = p;
+          cb(d, s, p, centre(i) + offs[row]);
+        });
+      });
+    }
+    if (!vertical) {
+      var W = 1200, L = 196, R = 22, T = 40, LH = 31, H = T + STRANDS.length * LH + 12;
+      var X = function (y) { return L + (W - L - R) * frac(y); };
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      [[-2000, "2000 BCE"], [-1000, ""], [1, "1 CE"], [1000, "1000"], [1500, "1500"], [1700, "1700"], [1800, "1800"], [1850, "1850"], [1900, "1900"], [1950, "1950"], [2000, "2000"], [2026, "today"]].forEach(function (t) {
+        var x = X(t[0]).toFixed(1);
+        g += '<line class="tick" x1="' + x + '" x2="' + x + '" y1="' + (T - 6) + '" y2="' + (H - 8) + '"/>' +
+             '<text x="' + x + '" y="' + (T - 12) + '" text-anchor="' + (t[0] === 2026 ? "end" : t[0] === -2000 ? "start" : "middle") + '">' + t[1] + "</text>";
+      });
+      g += '<text class="tense" x="' + L + '" y="11">PAST</text><text class="tense" x="' + (X(2000) + 4).toFixed(1) + '" y="11">PRESENT</text>';
+      STRANDS.forEach(function (s, i) {
+        var y = T + i * LH;
+        g += '<rect class="lane-bg" data-strand="' + s.k + '" x="0" y="' + y + '" width="' + W + '" height="' + LH + '"><title>Show only ' + esc(s.name) + "</title></rect>" +
+             '<circle cx="12" cy="' + (y + LH / 2) + '" r="4.5" style="fill:' + s.c + '"/>' +
+             '<text class="lane-label" x="24" y="' + (y + LH / 2 + 4) + '" style="pointer-events:none">' + esc(s.name) + "</text>";
+      });
+      turns.forEach(function (d) { var x = X(d.y).toFixed(1); g += '<line class="turn" x1="' + x + '" x2="' + x + '" y1="' + (T - 2) + '" y2="' + (H - 8) + '"/>'; });
+      lanes(X, function (i) { return T + i * LH + LH / 2; }, 10, [0, -8.5, 8.5], function (d, s, x, y) {
+        if (d.e != null && X(d.e) - x > 10) spans += '<rect class="span" data-id="' + d.id + '" x="' + x.toFixed(1) + '" y="' + (y - 2) + '" width="' + (X(Math.min(d.e, 2026)) - x).toFixed(1) + '" height="4" rx="2" style="fill:' + s.c + '"/>';
+        dots += mark(d, x, y, s.c);
+      });
+    } else {
+      var VW = 360, VL = 46, VR = 6, VT = 16, VH = 2200, CW = (VW - VL - VR) / STRANDS.length;
+      var Y = function (y) { return VT + (VH - VT - 18) * (1 - frac(y)); }; /* today at the top */
+      svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
+      STRANDS.forEach(function (s, i) { if (i % 2) g += '<rect class="lane-bg alt" x="' + (VL + i * CW) + '" y="0" width="' + CW + '" height="' + VH + '"/>'; });
+      [[-2000, "2000 BCE"], [-1000, "1000 BCE"], [1, "1 CE"], [500, "500"], [1000, "1000"], [1250, "1250"], [1500, "1500"], [1600, "1600"], [1700, "1700"], [1750, "1750"], [1800, "1800"], [1825, "1825"], [1850, "1850"], [1875, "1875"], [1900, "1900"], [1925, "1925"], [1950, "1950"], [1975, "1975"], [2000, "2000"], [2010, "2010"], [2026, "today"]].forEach(function (t) {
+        var y = Y(t[0]).toFixed(1), parts = t[1].split(" ");
+        g += '<line class="tick" x1="' + (VL - 4) + '" x2="' + (VW - VR) + '" y1="' + y + '" y2="' + y + '"/>' +
+             '<text x="' + (VL - 8) + '" y="' + (+y + 4) + '" text-anchor="end" style="font-size:10.5px">' + parts[0] + "</text>" +
+             (parts[1] ? '<text x="' + (VL - 8) + '" y="' + (+y + 15) + '" text-anchor="end" style="font-size:9px">' + parts[1] + "</text>" : "");
+      });
+      turns.forEach(function (d) { var y = Y(d.y).toFixed(1); g += '<line class="turn" x1="' + VL + '" x2="' + (VW - VR) + '" y1="' + y + '" y2="' + y + '"/>'; });
+      lanes(Y, function (i) { return VL + i * CW + CW / 2; }, 11, [0, -11.5, 11.5], function (d, s, y, x) {
+        var ye = d.e != null ? Y(Math.min(d.e, 2026)) : y;
+        if (y - ye > 11) spans += '<rect class="span" data-id="' + d.id + '" x="' + (x - 2) + '" y="' + ye.toFixed(1) + '" width="4" height="' + (y - ye).toFixed(1) + '" rx="2" style="fill:' + s.c + '"/>';
+        dots += mark(d, x, y, s.c);
+      });
+    }
+    svg.innerHTML = g + spans + dots;
+    paint();
+    if (current) hilite(current.id);
+  }
+  function paint() {
+    DATA.forEach(function (d) {
+      var ok = match(d);
+      svg.querySelectorAll('[data-id="' + d.id + '"]').forEach(function (m) { m.classList.toggle("off", !ok); });
+    });
+  }
+  function hilite(id) {
+    svg.querySelectorAll(".dot.on").forEach(function (n) { n.classList.remove("on"); });
+    var dot = svg.querySelector('.dot[data-id="' + id + '"]'); if (dot) { dot.classList.add("on"); dot.parentNode.appendChild(dot); }
+    return dot;
+  }
+
+  var readout = $("readout"), peek = $("peek");
+  function showReadout(d) {
+    readout.innerHTML = d ? '<span class="yr">' + esc(when(d)) + "</span><b>" + esc(d.t) + "</b> · " + esc(SBY[d.s].name) + "<br>" + esc(d.x)
+      : '<span class="hint">Point at a mark to read it.</span>';
+  }
+  function showPeek(d) {
+    if (!d) { peek.classList.remove("open"); return; }
+    peek.style.setProperty("--c", SBY[d.s].c);
+    peek.innerHTML = '<div class="pk-top"><span><span class="yr">' + esc(when(d)) + "</span>" + esc(SBY[d.s].name) + '</span><button class="close" data-a="close" aria-label="Close">×</button></div>' +
+      "<h3>" + esc(d.t) + "</h3><p>" + esc(d.x) + "</p>" +
+      '<div class="pk-btns"><button class="btn" data-a="next">↑ Later</button><button class="btn" data-a="prev">↓ Earlier</button><button class="btn go" data-a="go">Read more</button></div>';
+    peek.classList.add("open");
+  }
+  function select(d, scroll) {
+    current = d;
+    var dot = hilite(d.id);
+    showReadout(d); showPeek(d);
+    if (scroll && dot && vertical) {
+      var r = dot.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) + 110, bottom = window.innerHeight - peek.offsetHeight - 30;
+      if (r.top < top || r.bottom > bottom) window.scrollBy({ top: r.top - (top + bottom) / 2 });
+    }
+  }
+  function step(dir) {
+    var i = current ? current.i : (dir > 0 ? -1 : DATA.length);
+    for (i += dir; i >= 0 && i < DATA.length; i += dir) if (match(DATA[i])) { select(DATA[i], true); return; }
+  }
+  function go(id) {
+    var d = BYID[id], el = $(id);
+    if (!match(d)) { clearAll(); apply(); }
+    if (phone.matches) setView("list"); else if (view === "globe") setView("map");
+    current = d; hilite(id); showReadout(d);
+    el.open = true;
+    el.scrollIntoView({ block: phone.matches ? "start" : "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+  peek.addEventListener("click", function (e) {
+    var a = e.target.getAttribute("data-a");
+    if (a === "close") { current = null; showPeek(null); hilite(""); }
+    else if (a === "prev") step(-1);
+    else if (a === "next") step(1);
+    else if (a === "go" && current) go(current.id);
+  });
+  svg.addEventListener("mouseover", function (e) { var id = e.target.getAttribute && e.target.getAttribute("data-id"); if (!vertical && id && e.target.classList.contains("dot")) showReadout(BYID[id]); });
+  svg.addEventListener("mouseleave", function () { if (!vertical) showReadout(current); });
+  svg.addEventListener("click", function (e) {
+    var t = e.target, id = t.getAttribute("data-id"), st = t.getAttribute("data-strand");
+    if (vertical) {
+      /* small marks are hard to hit with a thumb, so take the nearest visible mark to the tap */
+      var m = svg.getScreenCTM(); if (!m) return;
+      var p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), best = null, bd = 26 * 26;
+      DATA.forEach(function (d) { if (!match(d)) return; var q2 = POS[d.id], dx = q2[0] - p.x, dy = q2[1] - p.y, dd = dx * dx + dy * dy; if (dd < bd) { bd = dd; best = d; } });
+      if (best) select(best, false);
+      return;
+    }
+    if (id && t.classList.contains("dot")) go(id);
+    else if (st) { sel.strand = (sel.strand.length === 1 && sel.strand[0] === st) ? [] : [st]; apply(); }
+  });
+
+  /* ---------- controls ---------- */
+  var strandRow = $("strandRow"), colhead = $("colhead");
+  strandRow.innerHTML = '<button class="chip" data-v="">All strands</button>' + STRANDS.map(function (s) {
+    return '<button class="chip" data-v="' + s.k + '"><span class="sw" style="--c:' + s.c + '"></span>' + esc(s.name) + "</button>"; }).join("");
+  colhead.innerHTML = STRANDS.map(function (s) {
+    return '<button data-v="' + s.k + '" style="--c:' + s.c + '" title="' + esc(s.name) + '"><span class="sw"></span><span class="lb">' + esc(s.short) + "</span></button>"; }).join("");
+  function strandClick(e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (!b.dataset.v) sel.strand = []; else toggle(sel.strand, b.dataset.v);
+    apply();
+  }
+  strandRow.addEventListener("click", strandClick);
+  colhead.addEventListener("click", strandClick);
+
+  Object.keys(FACETS).forEach(function (f) {
+    var row = $(f + "Row"), fld = FACETS[f].field;
+    row.innerHTML = FACETS[f].items.map(function (it) {
+      var n = DATA.filter(function (d) { return has(d, fld, it[0]); }).length;
+      return n ? '<button class="chip" data-v="' + it[0] + '">' + esc(it[1]) + ' <span class="n">' + n + "</span></button>" : "";
+    }).join("");
+    row.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; toggle(sel[f], b.dataset.v); apply(); });
+  });
+  document.querySelectorAll(".tg").forEach(function (n) { n.textContent = TAGGED; });
+  $("azN").textContent = DATA.filter(function (d) { return d.az; }).length;
+  $("az").addEventListener("click", function () { sel.az = !sel.az; apply(); });
+  q.addEventListener("input", apply);
+  $("clearAll").addEventListener("click", function () { clearAll(); apply(); });
+
+  var activeRow = $("activeRow");
+  activeRow.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.f === "all") clearAll();
+    else if (b.dataset.f === "az") sel.az = false;
+    else toggle(sel[b.dataset.f], b.dataset.v);
+    apply();
+  });
+
+  var sheet = $("sheet"), scrim = $("scrim"), opener = $("openFilters");
+  function openSheet(o) {
+    sheet.classList.toggle("open", o); scrim.classList.toggle("open", o);
+    if (o) $("closeSheet").focus(); else opener.focus();
+  }
+  opener.addEventListener("click", function () { openSheet(true); });
+  $("closeSheet").addEventListener("click", function () { openSheet(false); });
+  $("applySheet").addEventListener("click", function () { openSheet(false); });
+  scrim.addEventListener("click", function () { openSheet(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("open")) openSheet(false); });
+
+  var view = "map", globe = null;
+  function setView(v) {
+    view = v;
+    document.body.setAttribute("data-view", v);
+    /* on wide screens the timeline and the list share one view */
+    $("vMap").setAttribute("aria-pressed", phone.matches ? v === "map" : v !== "globe");
+    $("vList").setAttribute("aria-pressed", v === "list"); $("vGlobe").setAttribute("aria-pressed", v === "globe");
+    try { localStorage.setItem("ghtl-view", v); } catch (e) {}
+    if (v === "globe" && globe) globe.show();
+  }
+  ["vMap:map", "vList:list", "vGlobe:globe"].forEach(function (pair) {
+    var p = pair.split(":");
+    $(p[0]).addEventListener("click", function () { setView(p[1]); window.scrollTo({ top: document.querySelector("header.top").offsetHeight }); });
+  });
+
+  function apply() {
+    var n = 0;
+    DATA.forEach(function (d) { var ok = match(d); if (ok) n++; $(d.id).hidden = !ok; });
+    paint();
+    document.querySelectorAll("section.era").forEach(function (s) {
+      var k = s.querySelectorAll("details.entry:not([hidden])").length;
+      s.hidden = !k; s.querySelector(".n").textContent = k + (k === 1 ? " entry" : " entries");
+      var th = s.previousElementSibling; if (th && th.classList.contains("tense-head")) th.hidden = !k;
+    });
+    strandRow.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.v ? sel.strand.indexOf(c.dataset.v) >= 0 : !sel.strand.length); });
+    colhead.querySelectorAll("button").forEach(function (c) {
+      var on = sel.strand.indexOf(c.dataset.v) >= 0;
+      c.setAttribute("aria-pressed", on); c.classList.toggle("dim", sel.strand.length > 0 && !on);
+    });
+    Object.keys(FACETS).forEach(function (f) { $(f + "Row").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", sel[f].indexOf(c.dataset.v) >= 0); }); });
+    $("az").setAttribute("aria-pressed", sel.az);
+
+    var act = "", extra = sel.kind.length + sel.region.length + sel.conf.length + sel.phen.length + sel.out.length + (sel.az ? 1 : 0);
+    Object.keys(FACETS).forEach(function (f) { sel[f].forEach(function (v) { act += '<button class="chip on" data-f="' + f + '" data-v="' + v + '">' + esc(LABEL[f][v]) + ' <span class="x">×</span></button>'; }); });
+    if (sel.az) act += '<button class="chip on" data-f="az">Arizona only <span class="x">×</span></button>';
+    var filtered = n !== DATA.length;
+    activeRow.hidden = !filtered;
+    activeRow.innerHTML = act + (filtered ? '<span class="hint" style="font-size:13.5px">' + n + " of " + DATA.length + '</span><button class="link" data-f="all">Clear all</button>' : "");
+    $("badge").hidden = !extra; $("badge").textContent = extra;
+    $("empty").hidden = n > 0;
+    $("count").textContent = DATA.length + " entries";
+    $("applySheet").textContent = n ? "Show " + n + (n === 1 ? " entry" : " entries") : "Nothing matches";
+    if (current && !match(current)) { current = null; showPeek(null); showReadout(null); hilite(""); }
+    if (globe) globe.refresh();
+    measure();
+  }
+  function measure() { document.documentElement.style.setProperty("--bar-h", $("bar").offsetHeight + "px"); }
+  window.addEventListener("resize", measure);
+  phone.addEventListener("change", function () { showPeek(null); draw(); measure(); setView(view); });
+
+  draw();
+  apply();
+  /* a canvas cannot read CSS variables, so look the strand colours up once */
+  var HEX = {}, css = getComputedStyle(document.documentElement);
+  STRANDS.forEach(function (st) { HEX[st.k] = css.getPropertyValue("--s-" + st.k).trim() || "#E0A84A"; });
+  if (window.Globe && window.PLACES) globe = window.Globe.init({
+    canvas: $("gcanvas"), card: $("gcard"), zoomIn: $("gIn"), zoomOut: $("gOut"), reset: $("gReset"),
+    data: DATA, match: match, go: go, esc: esc, when: when, colour: function (d) { return HEX[d.s]; }
+  });
+  if (!globe) $("vGlobe").hidden = true;
+  try { var saved = localStorage.getItem("ghtl-view"); if (saved === "list" || (saved === "globe" && globe)) setView(saved); } catch (e) {}
+
+  /* Markdown export gets every entry in full, whatever is filtered or closed. */
+  addEventListener("claude:export", function (e) {
+    e.detail.setRows("#list", DATA.map(function (d) {
+      return { When: when(d), What: d.t, Strand: SBY[d.s].name, Kind: KNAME[d.k], Region: LABEL.region[d.r] || "", Record: (CONF[d.c] || CONF.D)[1], Summary: d.x, Detail: d.d || "", Arizona: d.az ? "yes" : "" };
+    }));
+  });
+})();
+</script>
+</body>
+</html>
